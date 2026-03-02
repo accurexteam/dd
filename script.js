@@ -1,124 +1,82 @@
-/**
- * Diagnovix AI - Premium Interactions
- * Handles scroll animations, parallax, micro-interactions, and toast
- */
-
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Initialize Feather Icons
-    feather.replace();
+    // 1. Setup Safe Animations Mode
+    // Add js-enabled class to body so CSS can setup initial states for smooth animations
+    document.body.classList.add('js-enabled');
 
-    // 2. Demo Toast Notification
-    const toast = document.getElementById('demoToast');
-    if (toast) {
-        setTimeout(() => {
-            toast.classList.add('show');
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 3000); // Hide after 3 seconds
-        }, 1000); // Show 1 second after load
-    }
+    // Make all target elements pending animation
+    const animatedElements = document.querySelectorAll('.animate-on-load, .animate-on-scroll');
+    animatedElements.forEach(el => el.classList.add('pending'));
 
-    // 3. Navbar Shirnk on Scroll
-    const navbar = document.getElementById('mainNav');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
+    const staggerContainers = document.querySelectorAll('.stagger-container');
+    staggerContainers.forEach(container => {
+        const items = container.querySelectorAll('.stagger-item');
+        items.forEach(item => item.classList.add('pending'));
     });
 
-    // 4. Initial Load Animations
-    const loadElements = document.querySelectorAll('.hidden-onload');
+    // 2. Trigger On Load Animations safely
     setTimeout(() => {
+        const loadElements = document.querySelectorAll('.animate-on-load');
         loadElements.forEach(el => {
-            // Force reflow
-            void el.offsetWidth;
-            el.classList.add('in-view');
+            el.classList.remove('pending');
         });
-    }, 100);
+    }, 50);
 
-    // 5. Scroll Reveal with Intersection Observer
+    // 3. Setup IntersectionObserver for Scroll Animations
+    // Ensure threshold matches user requirement of 0.15
     const observerOptions = {
         root: null,
         rootMargin: '0px',
         threshold: 0.15
     };
 
-    const revealObserver = new IntersectionObserver((entries, observer) => {
+    const scrollObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                entry.target.classList.add('in-view');
-                if (entry.target.classList.contains('scroll-grow') || entry.target.classList.contains('scroll-extend')) {
-                    // It's a timeline line/dot, parent handles it
-                    entry.target.closest('.timeline-step').classList.add('in-view');
+                const target = entry.target;
+
+                // Handle regular elements
+                if (target.classList.contains('animate-on-scroll')) {
+                    target.classList.remove('pending');
                 }
-                // Stop observing once revealed for premium one-time animation
-                observer.unobserve(entry.target);
+
+                // Handle timeline specific line growth
+                if (target.classList.contains('timeline')) {
+                    target.classList.add('animated');
+                }
+
+                // Handle staggered animations
+                if (target.classList.contains('stagger-container')) {
+                    const items = target.querySelectorAll('.stagger-item');
+                    items.forEach((item, index) => {
+                        // Apply stagger delay safely via inline style temporarily
+                        item.style.transitionDelay = `${index * 0.1}s`;
+
+                        // Force reflow before removing pending to ensure transition registers
+                        void item.offsetWidth;
+
+                        item.classList.remove('pending');
+
+                        // Clean up transition delay after animation completes to avoid delay on other states like hover
+                        setTimeout(() => {
+                            item.style.transitionDelay = '0s';
+                        }, (index * 100) + 800); // 800ms fade duration
+                    });
+                }
+
+                // Unobserve once triggered (Do not reverse rule)
+                observer.unobserve(target);
             }
         });
     }, observerOptions);
 
-    const revealElements = document.querySelectorAll('.scroll-reveal, .scroll-grow, .scroll-extend');
-    revealElements.forEach(el => revealObserver.observe(el));
-
-    // 6. Parallax Effect
-    const parallaxLayers = document.querySelectorAll('.parallax-layer');
-    window.addEventListener('scroll', () => {
-        const scrolled = window.scrollY;
-        parallaxLayers.forEach(layer => {
-            const speed = layer.getAttribute('data-speed') || 0.1;
-            const yPos = -(scrolled * speed);
-            layer.style.transform = `translateY(${yPos}px)`;
-        });
+    // Observe specific elements
+    document.querySelectorAll('.animate-on-scroll, .stagger-container').forEach(el => {
+        scrollObserver.observe(el);
     });
 
-    // 7. Button Ripple Effect
-    const buttons = document.querySelectorAll('.btn-primary, .btn-secondary');
-    buttons.forEach(btn => {
-        btn.addEventListener('click', function(e) {
-            const x = e.clientX - this.getBoundingClientRect().left;
-            const y = e.clientY - this.getBoundingClientRect().top;
-            
-            const ripple = document.createElement('span');
-            ripple.classList.add('ripple');
-            ripple.style.left = `${x}px`;
-            ripple.style.top = `${y}px`;
-            
-            this.appendChild(ripple);
-            
-            setTimeout(() => {
-                ripple.remove();
-            }, 600);
-        });
-    });
-
-    // 8. Cursor Subtle Magnet/Glow (Desktop only)
-    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-        const cursorGlow = document.getElementById('cursorGlow');
-        cursorGlow.style.display = 'block';
-
-        let mouseX = 0;
-        let mouseY = 0;
-        let glowX = 0;
-        let glowY = 0;
-
-        document.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-        });
-
-        // Smooth follow
-        function animateCursor() {
-            // Easing
-            glowX += (mouseX - glowX) * 0.1;
-            glowY += (mouseY - glowY) * 0.1;
-            
-            cursorGlow.style.left = `${glowX}px`;
-            cursorGlow.style.top = `${glowY}px`;
-            
-            requestAnimationFrame(animateCursor);
-        }
-        animateCursor();
+    // Special timeline observer to trigger the line animation
+    const timeline = document.querySelector('.timeline');
+    if (timeline) {
+        scrollObserver.observe(timeline);
     }
 });
