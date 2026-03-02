@@ -4,298 +4,268 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Diagnovix AI - Medical-Grade Symptom Analysis</title>
+    <title>Diagnovix AI | AI-Powered Health Intelligence</title>
     <meta name="description"
-        content="Diagnovix AI analyzes symptom descriptions using advanced machine learning models to provide organized, informational health insights.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        content="Diagnovix AI analyzes symptom descriptions using machine learning models to provide organized, informational health insights.">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-
-    <!-- Feather Icons for lightweight, premium UI icons -->
-    <script src="https://unpkg.com/feather-icons"></script>
 </head>
 
 <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="nav-logo">Diagnovix AI</div>
+            <div class="nav-links">
+                <a href="#platform">Platform</a>
+                <a href="#safety">Safety</a>
+                <a href="#how-it-works">How It Works</a>
+            </div>
+            <div class="nav-cta">
+                <button class="btn btn-primary btn-small">Start Analysis</button>
+            </div>
+        </div>
+    </nav>
 
-    <!-- Toast Notification (Initial Demo) -->
-    <div class="toast-notification" id="demoToast">
-        <i data-feather="lock" class="toast-icon"></i>
-        <span>Session Secure &bull; Data Not Stored Permanently</span>
-    </div>
-
-    <!-- Floating Navbar -->
-    <header class="navbar-wrapper">
-        <nav class="navbar hidden-onload" id="mainNav">
-            <div class="nav-left">
-                <span class="wordmark">Diagnovix AI</span>
+    <!-- Hero Section -->
+    <header class="hero" id="platform">
+        <div class="hero-container container animate-on-load">
+            <div class="hero-content">
+                <div class="hero-badge">AI-Powered Health Intelligence</div>
+                <h1 class="hero-title">Understand Your Symptoms with Structured Clarity.</h1>
+                <p class="hero-subtitle">Diagnovix AI analyzes symptom descriptions using machine learning models to
+                    provide organized, informational health insights.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary">Begin Secure Analysis</button>
+                    <button class="btn btn-secondary">How It Works</button>
+                </div>
+                <p class="hero-disclaimer">Diagnovix AI is not a medical professional. Always consult licensed doctors.
+                </p>
             </div>
-            <div class="nav-center">
-                <a href="#platform" class="nav-link">Platform</a>
-                <a href="#safety" class="nav-link">Safety</a>
-                <a href="#how-it-works" class="nav-link">How It Works</a>
+            <div class="hero-visual">
+                <div class="glass-mockup">
+                    <div class="mockup-header">
+                        <div class="dot red"></div>
+                        <div class="dot yellow"></div>
+                        <div class="dot green"></div>
+                    </div>
+                    <div class="mockup-body">
+                        <div class="mockup-line skeleton-title"></div>
+                        <div class="mockup-line skeleton-text"></div>
+                        <div class="mockup-line skeleton-text short"></div>
+                        <div class="mockup-card">
+                            <div class="icon-placeholder">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                                </svg>
+                            </div>
+                            <div class="text-placeholder"></div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="nav-right">
-                <button class="btn btn-primary nav-btn">
-                    Start Analysis
-                    <div class="btn-glow"></div>
-                </button>
-            </div>
-        </nav>
+        </div>
     </header>
 
-    <main>
-        <!-- Hero Section -->
-        <section class="hero-section" id="hero">
-            <div class="hero-bg-gradients">
-                <div class="mesh-blob blob-1"></div>
-                <div class="mesh-blob blob-2"></div>
+    <!-- Trust Strip -->
+    <section class="trust-strip animate-on-scroll">
+        <div class="container trust-container">
+            <div class="trust-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 6L9 17l-5-5" />
+                </svg>
+                Secure Processing
             </div>
+            <div class="trust-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 6L9 17l-5-5" />
+                </svg>
+                Privacy-Focused
+            </div>
+            <div class="trust-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 6L9 17l-5-5" />
+                </svg>
+                Informational Guidance
+            </div>
+            <div class="trust-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 6L9 17l-5-5" />
+                </svg>
+                Responsible AI
+            </div>
+        </div>
+    </section>
 
-            <div class="container hero-container">
-                <div class="hero-content hidden-onload fade-up">
-                    <div class="hero-badge">
-                        <i data-feather="cpu" class="badge-icon"></i>
-                        <span>AI-Powered Health Intelligence</span>
+    <!-- Features Section -->
+    <section class="features animate-on-scroll stagger-container">
+        <div class="container">
+            <h2 class="section-title text-center">Intelligent Analysis Platform</h2>
+            <div class="features-grid">
+                <div class="feature-card stagger-item">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                            <line x1="3" y1="9" x2="21" y2="9" />
+                            <line x1="9" y1="21" x2="9" y2="9" />
+                        </svg>
                     </div>
-                    <h1 class="hero-headline">Understand Your Symptoms with Structured Clarity.</h1>
-                    <p class="hero-subheadline">
-                        Diagnovix AI analyzes symptom descriptions using advanced machine learning models to provide
-                        organized, informational health insights.
+                    <h3>Intelligent Symptom Structuring</h3>
+                    <p>Converts natural language descriptions into organized, structured medical terminology for clearer
+                        understanding.</p>
+                </div>
+                <div class="feature-card stagger-item">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M2 12h4l2-9 5 18 3-9h6" />
+                        </svg>
+                    </div>
+                    <h3>AI Risk Signal Indicator</h3>
+                    <p>Identifies potential severity markers in your symptom timeline to help you prioritize
+                        professional care.</p>
+                </div>
+                <div class="feature-card stagger-item">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                            <polyline points="10 9 9 9 8 9" />
+                        </svg>
+                    </div>
+                    <h3>Guided Doctor Preparation</h3>
+                    <p>Generates a concise, structured report designed specifically to be shared with your healthcare
+                        provider.</p>
+                </div>
+                <div class="feature-card stagger-item">
+                    <div class="feature-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
+                    </div>
+                    <h3>Secure Session Processing</h3>
+                    <p>All data is processed ephemerally with enterprise-grade encryption to ensure complete privacy.
                     </p>
-                    <div class="hero-actions">
-                        <button class="btn btn-primary btn-large">
-                            Begin Secure Analysis
-                            <div class="btn-glow"></div>
-                        </button>
-                        <button class="btn btn-secondary btn-large">
-                            Explore Platform
-                        </button>
-                    </div>
                 </div>
+            </div>
+        </div>
+    </section>
 
-                <div class="hero-visual hidden-onload fade-up delay-1">
-                    <div class="glass-card mock-ui float-animation">
-                        <div class="mock-header">
-                            <div class="mock-dots">
-                                <span></span><span></span><span></span>
-                            </div>
-                            <div class="mock-title">Symptom Analysis Session</div>
-                        </div>
-                        <div class="mock-body">
-                            <div class="mock-line user-input">Experiencing sharp headache and slight photophobia since
-                                yesterday...</div>
-                            <div class="mock-process">
-                                <i data-feather="loader" class="spin-icon"></i> Processing Patterns
-                            </div>
-                            <div class="mock-line ai-output">
-                                <span class="mock-tag">Neurological</span>
-                                <div class="mock-bar bar-1"></div>
-                                <div class="mock-bar bar-2"></div>
-                            </div>
-                        </div>
+    <!-- How It Works Section -->
+    <section class="how-it-works animate-on-scroll" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title text-center">How It Works</h2>
+            <div class="timeline">
+                <div class="timeline-line"></div>
+                <div class="timeline-steps stagger-container">
+                    <div class="timeline-step stagger-item">
+                        <div class="step-number">1</div>
+                        <h3>Describe Symptoms</h3>
+                        <p>Share your health concerns in plain English, just as you would explain them to a friend.</p>
+                    </div>
+                    <div class="timeline-step stagger-item">
+                        <div class="step-number">2</div>
+                        <h3>AI Pattern Analysis</h3>
+                        <p>Our secure models analyze your description against millions of medical data points.</p>
+                    </div>
+                    <div class="timeline-step stagger-item">
+                        <div class="step-number">3</div>
+                        <h3>Receive Structured Insights</h3>
+                        <p>Get a clear, organized summary of your symptoms and contextual health information.</p>
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Trust Strip -->
-        <section class="trust-strip scroll-reveal">
-            <div class="trust-divider"></div>
-            <div class="container trust-container">
-                <div class="trust-item">
-                    <i data-feather="shield-check"></i>
-                    <span>Secure Processing</span>
+    <!-- Technology Section (Dark) -->
+    <section class="technology animate-on-scroll">
+        <div class="tech-bg-animation"></div>
+        <div class="container tech-container">
+            <h2 class="section-title text-white text-center">Built on Modern AI Infrastructure</h2>
+            <div class="tech-grid stagger-container">
+                <div class="tech-item stagger-item">
+                    <div class="tech-dot"></div>
+                    <h4>Natural Language Processing</h4>
+                    <p>Advanced contextual understanding of medical narratives without storing user identifiable
+                        information.</p>
                 </div>
-                <div class="trust-item">
-                    <i data-feather="eye-off"></i>
-                    <span>Privacy-First Design</span>
+                <div class="tech-item stagger-item">
+                    <div class="tech-dot"></div>
+                    <h4>Pattern Recognition</h4>
+                    <p>Identifying correlations within symptom clusters safely and accurately based on medical
+                        literature.</p>
                 </div>
-                <div class="trust-item">
-                    <i data-feather="info"></i>
-                    <span>Informational Guidance</span>
+                <div class="tech-item stagger-item">
+                    <div class="tech-dot"></div>
+                    <h4>Machine Learning Backend</h4>
+                    <p>Continuously refined models for higher accuracy and up-to-date informational insights.</p>
                 </div>
-                <div class="trust-item">
-                    <i data-feather="heart"></i>
-                    <span>Responsible AI</span>
+                <div class="tech-item stagger-item">
+                    <div class="tech-dot"></div>
+                    <h4>Secure Server Architecture</h4>
+                    <p>HIPAA-aligned data practices and robust encryption for absolute data security and privacy.</p>
                 </div>
             </div>
-            <div class="trust-divider"></div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Problem -> Solution Split Parallax -->
-        <section class="split-section" id="platform">
-            <div class="container split-container">
-                <div class="split-left scroll-reveal fade-right">
-                    <h2 class="problem-statement">
-                        Health searches online often create confusion and unnecessary anxiety.
-                    </h2>
-                </div>
-                <div class="split-right scroll-reveal fade-left parallax-layer" data-speed="0.05">
-                    <div class="glass-card solution-card">
-                        <i data-feather="check-circle" class="solution-icon"></i>
-                        <h3>Diagnovix AI transforms symptoms into structured, data-informed insights.</h3>
-                    </div>
-                </div>
+    <!-- Safety Section -->
+    <section class="safety animate-on-scroll" id="safety">
+        <div class="container safety-container">
+            <div class="safety-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <line x1="12" y1="8" x2="12" y2="12" />
+                    <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
             </div>
-            <div class="parallax-bg" data-speed="0.2"></div>
-        </section>
+            <h2 class="section-title text-center">Designed with Responsibility.</h2>
+            <p class="safety-text">Diagnovix AI provides informational insights only. It does not diagnose conditions
+                and is not a substitute for professional medical advice.</p>
+            <div class="emergency-notice">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                        d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+                If experiencing severe symptoms, contact emergency services immediately.
+            </div>
+        </div>
+    </section>
 
-        <!-- Core Features -->
-        <section class="features-section">
-            <div class="container">
-                <div class="features-grid">
-                    <div class="feature-card scroll-reveal fade-up">
-                        <div class="feature-icon-wrapper">
-                            <i data-feather="layers"></i>
-                        </div>
-                        <h3>Intelligent Symptom Structuring</h3>
-                        <p>Organizes chaotic descriptions into standard medical terminology formats.</p>
-                        <div class="card-glow"></div>
-                    </div>
-                    <div class="feature-card scroll-reveal fade-up delay-1">
-                        <div class="feature-icon-wrapper">
-                            <i data-feather="activity"></i>
-                        </div>
-                        <h3>AI Risk Signal Indicator</h3>
-                        <p>Highlights temporal patterns that may indicate clinical relevance.</p>
-                        <div class="card-glow"></div>
-                    </div>
-                    <div class="feature-card scroll-reveal fade-up delay-2">
-                        <div class="feature-icon-wrapper">
-                            <i data-feather="file-text"></i>
-                        </div>
-                        <h3>Guided Doctor Preparation</h3>
-                        <p>Generates structured clinical summaries to share with your physician.</p>
-                        <div class="card-glow"></div>
-                    </div>
-                    <div class="feature-card scroll-reveal fade-up delay-3">
-                        <div class="feature-icon-wrapper">
-                            <i data-feather="lock"></i>
-                        </div>
-                        <h3>Secure Session Processing</h3>
-                        <p>Volatile memory operation ensures your sensitive data is never permanently stored.</p>
-                        <div class="card-glow"></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- How It Works Timeline -->
-        <section class="timeline-section" id="how-it-works">
-            <div class="container">
-                <div class="timeline-wrapper">
-                    <div class="timeline-step">
-                        <div class="step-dot scroll-grow"></div>
-                        <div class="step-line scroll-extend"></div>
-                        <div class="step-content scroll-reveal fade-up">
-                            <span class="step-number">Step 1</span>
-                            <h4>Describe Symptoms</h4>
-                            <p>Input your experience in natural language.</p>
-                        </div>
-                    </div>
-                    <div class="timeline-step">
-                        <div class="step-dot scroll-grow"></div>
-                        <div class="step-line scroll-extend"></div>
-                        <div class="step-content scroll-reveal fade-up">
-                            <span class="step-number">Step 2</span>
-                            <h4>AI Pattern Analysis</h4>
-                            <p>Secure neural processing against medical baselines.</p>
-                        </div>
-                    </div>
-                    <div class="timeline-step">
-                        <div class="step-dot scroll-grow"></div>
-                        <div class="step-content scroll-reveal fade-up">
-                            <span class="step-number">Step 3</span>
-                            <h4>Structured Insight Output</h4>
-                            <p>Receive organized information for your records.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Technology Section (Dark Mode) -->
-        <section class="tech-section">
-            <div class="tech-grid-bg"></div>
-            <div class="tech-particles" id="particles"></div>
-            <div class="container tech-container scroll-reveal">
-                <h2 class="tech-headline">Built on Modern AI Infrastructure</h2>
-                <div class="tech-tags">
-                    <span class="tech-tag">Natural Language Processing</span>
-                    <span class="tech-tag">Pattern Recognition Systems</span>
-                    <span class="tech-tag">Machine Learning Backend</span>
-                    <span class="tech-tag">Secure Server-Side Architecture</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- Safety Section -->
-        <section class="safety-section" id="safety">
-            <div class="container safety-container scroll-reveal fade-up">
-                <div class="safety-icon-wrapper">
-                    <i data-feather="shield"></i>
-                </div>
-                <h2 class="safety-headline">Designed with Responsibility.</h2>
-                <p class="safety-disclaimer">
-                    Diagnovix AI provides informational insights only. It does not diagnose conditions and is not a
-                    substitute for professional medical advice.
-                </p>
-                <div class="emergency-note">
-                    <i data-feather="alert-triangle" class="pulse-icon"></i>
-                    <span>If experiencing severe or life-threatening symptoms, contact emergency services
-                        immediately.</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- Final CTA -->
-        <section class="final-cta-section">
-            <div class="cta-gradient-bg animate-gradient"></div>
-            <div class="container cta-container scroll-reveal fade-up">
-                <h2 class="cta-headline">Clarity Begins with Understanding.</h2>
-                <button class="btn btn-primary btn-xl">
-                    Start Free Analysis
-                    <div class="btn-glow"></div>
-                </button>
-            </div>
-        </section>
-    </main>
+    <!-- Final CTA -->
+    <section class="final-cta animate-on-scroll">
+        <div class="container text-center">
+            <h2 class="cta-title">Clarity Begins with Understanding.</h2>
+            <button class="btn btn-primary btn-large cta-btn">Start Free Analysis</button>
+        </div>
+    </section>
 
     <!-- Footer -->
-    <footer class="footer scroll-reveal fade-up">
-        <div class="container footer-container">
-            <div class="footer-col brand-col">
-                <span class="footer-wordmark">Diagnovix AI</span>
-                <p>Responsible Health Intelligence.</p>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">Diagnovix AI</div>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Contact</a>
+                </div>
             </div>
-            <div class="footer-col">
-                <h5>Product</h5>
-                <a href="#platform">Platform</a>
-                <a href="#how-it-works">How It Works</a>
-                <a href="#">Enterprise</a>
+            <div class="footer-bottom">
+                &copy; 2026 Diagnovix AI. All rights reserved. Not for diagnostic use.
             </div>
-            <div class="footer-col">
-                <h5>Safety</h5>
-                <a href="#safety">Methodology</a>
-                <a href="#">Privacy Design</a>
-                <a href="#">Compliance</a>
-            </div>
-            <div class="footer-col">
-                <h5>Legal</h5>
-                <a href="#">Privacy Policy</a>
-                <a href="#">Terms of Use</a>
-                <a href="#">Medical Disclaimer</a>
-                <a href="#">Contact</a>
-            </div>
-        </div>
-        <div class="container footer-bottom">
-            &copy; 2026 Diagnovix AI. All rights reserved.
         </div>
     </footer>
-
-    <!-- Cursor Magnet Effect element -->
-    <div class="cursor-glow" id="cursorGlow"></div>
 
     <script src="script.js"></script>
 </body>
